@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo, Energía y Potencia: Optimizando los Sistemas de Nuestro Taller</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Ambient glowing backgrounds -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- Dashboard Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon-container">
+                    <i class="fa-solid fa-bolt-lightning logo-icon"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>TallerFísica</h1>
+                    <span>Física Aplicada &amp; Simulación</span>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Progreso de la E-Actividad</span>
+                    <span id="global-progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="global-progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="tab-theory" id="btn-theory">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>M1: Teoría &amp; Mapa</span>
+                </button>
+                <button class="nav-btn" data-tab="tab-simulators" id="btn-simulators">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>M2: Simuladores</span>
+                </button>
+                <button class="nav-btn" data-tab="tab-efficiency" id="btn-efficiency">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>M3: Eficiencia &amp; Foro</span>
+                </button>
+                <button class="nav-btn" data-tab="tab-report" id="btn-report">
+                    <i class="fa-solid fa-file-export"></i>
+                    <span>Entregar Tarea</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+
+            <!-- MOMENTO 1: TEORIA Y MAPA CONCEPTUAL -->
+            <section id="tab-theory" class="tab-content active">
+                <div class="module-header">
+                    <span class="badge badge-cyan">Momento 1: Apropiación del Conocimiento</span>
+                    <h2>Trabajo, Energía y Potencia en el Taller</h2>
+                    <p>Explora el marco teórico de la unidad y construye tu mapa conceptual interactivo para habilitar los simuladores.</p>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- Left: Interactive theoretical concepts -->
+                    <div class="card card-theory">
+                        <h3>Apuntes de Cátedra: Fundamentos</h3>
+                        <p class="theory-intro">
+                            Para optimizar las máquinas de nuestro taller (grúas, motores, bombas), primero debemos entender cómo interactúan estas variables clave de la física mecánica:
+                        </p>
+
+                        <div class="accordion-group">
+                            <div class="accordion-item active">
+                                <button class="accordion-trigger">
+                                    <span class="acc-title"><i class="fa-solid fa-wrench"></i> 1. Trabajo Mecánico ($W$)</span>
+                                    <i class="fa-solid fa-chevron-down acc-icon"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <p>Ocurre cuando una fuerza ($F$) actúa sobre un cuerpo y produce un desplazamiento ($d$) en su misma dirección. Se mide en **Joules (J)** en el Sistema Internacional.</p>
+                                    <div class="formula-box">
+                                        $$W = F \cdot d \cdot \cos(\theta)$$
+                                    </div>
+                                    <p class="taller-link"><i class="fa-solid fa-screwdriver-wrench"></i> **Ejemplo en el taller:** Cuando un operario empuja una máquina sobre el piso o un aparejo eléctrico eleva un motor pesado.</p>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-trigger">
+                                    <span class="acc-title"><i class="fa-solid fa-gauge-high"></i> 2. Energía Cinética ($E_c$)</span>
+                                    <i class="fa-solid fa-chevron-down acc-icon"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <p>Es la energía asociada al movimiento de los cuerpos. Depende directamente de la masa ($m$) del objeto y del cuadrado de su velocidad ($v$). También se mide en **Joules (J)**.</p>
+                                    <div class="formula-box">
+                                        $$E_c = \frac{1}{2} m \cdot v^2$$
+                                    </div>
+                                    <p class="taller-link"><i class="fa-solid fa-screwdriver-wrench"></i> **Ejemplo en el taller:** Una sierra circular girando a alta velocidad o un vehículo de carga moviéndose por el pasillo del taller.</p>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-trigger">
+                                    <span class="acc-title"><i class="fa-solid fa-mountain"></i> 3. Energía Potencial Gravitatoria ($E_p$)</span>
+                                    <i class="fa-solid fa-chevron-down acc-icon"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <p>Es la energía almacenada por un cuerpo debido a su altura ($h$) respecto a un nivel de referencia. Depende de su masa y de la aceleración de la gravedad ($g \approx 9.81\text{ m/s}^2$).</p>
+                                    <div class="formula-box">
+                                        $$E_p = m \cdot g \cdot h$$
+                                    </div>
+                                    <p class="taller-link"><i class="fa-solid fa-screwdriver-wrench"></i> **Ejemplo en el taller:** Un bloque de metal sostenido por un puente grúa a 4 metros de altura antes de ser descendido.</p>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-trigger">
+                                    <span class="acc-title"><i class="fa-solid fa-arrows-spin"></i> 4. Conservación de la Energía</span>
+                                    <i class="fa-solid fa-chevron-down acc-icon"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <p>En un sistema ideal sin fricción, la Energía Mecánica Total ($E_m = E_c + E_p$) permanece constante. La energía no se crea ni se destruye, solo se transforma.</p>
+                                    <div class="formula-box">
+                                        $$E_{m1} = E_{m2} \implies E_{c1} + E_{p1} = E_{c2} + E_{p2}$$
+                                    </div>
+                                    <p class="taller-link"><i class="fa-solid fa-screwdriver-wrench"></i> **Ejemplo en el taller:** Cuando soltamos una carga suspendida, la energía potencial se transforma íntegramente en cinética justo antes de tocar el suelo.</p>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-trigger">
+                                    <span class="acc-title"><i class="fa-solid fa-bolt"></i> 5. Potencia Mecánica ($P$)</span>
+                                    <i class="fa-solid fa-chevron-down acc-icon"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <p>Mide la rapidez con la que se realiza un trabajo. Indica cuánta energía se consume o transfiere por unidad de tiempo. Su unidad es el **Watt (W)** ($1\text{ W} = 1\text{ J/s}$).</p>
+                                    <div class="formula-box">
+                                        $$P = \frac{W}{t} = F \cdot v$$
+                                    </div>
+                                    <p class="taller-link"><i class="fa-solid fa-screwdriver-wrench"></i> **Ejemplo en el taller:** Un motor de elevación A que levanta una carga en 5 segundos es el doble de potente que un motor B que tarda 10 segundos en hacer exactamente el mismo trabajo.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Conceptual Map Interactive Builder -->
+                    <div class="card card-map">
+                        <div class="card-header-actions">
+                            <h3>Constructor de Mapa Conceptual</h3>
+                            <button id="reset-map" class="btn btn-secondary btn-sm" title="Reiniciar mapa"><i class="fa-solid fa-rotate-left"></i></button>
+                        </div>
+                        <p class="help-text">Arrastra las definiciones y fórmulas hacia su concepto correspondiente para relacionar y jerarquizar los conceptos teóricos.</p>
+
+                        <!-- Concept Map Canvas / Nodes -->
+                        <div class="concept-map-container" id="concept-map">
+                            <!-- Main Root Node -->
+                            <div class="map-node root-node">
+                                <h4>FÍSICA MECÁNICA EN EL TALLER</h4>
+                            </div>
+
+                            <div class="map-grid">
+                                <!-- Node for Trabajo -->
+                                <div class="map-node-wrapper" data-concept="trabajo">
+                                    <div class="concept-header text-gold">TRABAJO ($W$)</div>
+                                    <div class="drop-zone" id="dz-trabajo" data-accept="formula-trabajo">Añade la fórmula aquí</div>
+                                    <div class="drop-zone" id="dz-trabajo-def" data-accept="def-trabajo">Añade la definición aquí</div>
+                                </div>
+
+                                <!-- Node for E. Cinética -->
+                                <div class="map-node-wrapper" data-concept="ecinetica">
+                                    <div class="concept-header text-cyan">E. CINÉTICA ($E_c$)</div>
+                                    <div class="drop-zone" id="dz-ecinetica" data-accept="formula-ecinetica">Añade la fórmula aquí</div>
+                                    <div class="drop-zone" id="dz-ecinetica-def" data-accept="def-ecinetica">Añade la definición aquí</div>
+                                </div>
+
+                                <!-- Node for E. Potencial -->
+                                <div class="map-node-wrapper" data-concept="epotencial">
+                                    <div class="concept-header text-cyan">E. POTENCIAL ($E_p$)</div>
+                                    <div class="drop-zone" id="dz-epotencial" data-accept="formula-epotencial">Añade la fórmula aquí</div>
+                                    <div class="drop-zone" id="dz-epotencial-def" data-accept="def-epotencial">Añade la definición aquí</div>
+                                </div>
+
+                                <!-- Node for Potencia -->
+                                <div class="map-node-wrapper" data-concept="potencia">
+                                    <div class="concept-header text-gold">POTENCIA ($P$)</div>
+                                    <div class="drop-zone" id="dz-potencia" data-accept="formula-potencia">Añade la fórmula aquí</div>
+                                    <div class="drop-zone" id="dz-potencia-def" data-accept="def-potencia">Añade la definición aquí</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Draggable Pieces Dock -->
+                        <div class="draggable-dock">
+                            <h4>Elementos Disponibles (Arrastra a los cuadros de arriba):</h4>
+                            <div class="dock-section">
+                                <h5>Fórmulas</h5>
+                                <div class="draggable-items-row">
+                                    <div class="drag-item formula-item" draggable="true" id="formula-trabajo">$W = F \cdot d \cdot \cos(\theta)$</div>
+                                    <div class="drag-item formula-item" draggable="true" id="formula-ecinetica">$E_c = \frac{1}{2} m v^2$</div>
+                                    <div class="drag-item formula-item" draggable="true" id="formula-epotencial">$E_p = m g h$</div>
+                                    <div class="drag-item formula-item" draggable="true" id="formula-potencia">$P = \frac{W}{t}$</div>
+                                </div>
+                            </div>
+                            <div class="dock-section">
+                                <h5>Definiciones y Relaciones</h5>
+                                <div class="draggable-items-row flex-wrap">
+                                    <div class="drag-item def-item" draggable="true" id="def-trabajo">Transferencia de energía al desplazar un objeto con una fuerza.</div>
+                                    <div class="drag-item def-item" draggable="true" id="def-ecinetica">Energía almacenada en virtud del movimiento y velocidad de la masa.</div>
+                                    <div class="drag-item def-item" draggable="true" id="def-epotencial">Energía acumulada según la altura y posición en un campo gravitatorio.</div>
+                                    <div class="drag-item def-item" draggable="true" id="def-potencia">Rapidez o tasa de transferencia de energía en el tiempo.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Completion Status Indicator -->
+                        <div class="map-footer-status">
+                            <span id="map-status-text" class="text-muted"><i class="fa-solid fa-circle-info"></i> Coloca todas las piezas para completar el Momento 1.</span>
+                            <button id="btn-go-to-sims" class="btn btn-primary" disabled>Ir a los Simuladores <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MOMENTO 2: SIMULADORES -->
+            <section id="tab-simulators" class="tab-content">
+                <div class="module-header">
+                    <span class="badge badge-gold">Momento 2: Aprender Haciendo</span>
+                    <h2>Simulación de Casos Técnicos en el Taller</h2>
+                    <p>Modifica parámetros reales, corre la simulación interactiva y calcula paso a paso los resultados de los casos del taller.</p>
+                </div>
+
+                <!-- Selector de Caso -->
+                <div class="simulator-selector">
+                    <button id="selector-caso-a" class="sim-selector-btn active">
+                        <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                        <div>
+                            <strong>Caso A: Motor del Taller</strong>
+                            <span>Elevación de cargas pesadas</span>
+                        </div>
+                    </button>
+                    <button id="selector-caso-b" class="sim-selector-btn">
+                        <i class="fa-solid fa-faucet-drip"></i>
+                        <div>
+                            <strong>Caso B: Bomba de Refrigeración</strong>
+                            <span>Caudal, altura y eficiencia hidráulica</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- CASO A SIMULATOR CONTAINER -->
+                <div id="sim-container-a" class="simulator-grid active">
+                    <!-- Left: Graphic Simulation (Visual Canvas) -->
+                    <div class="card sim-graphic-card">
+                        <div class="sim-canvas-header">
+                            <h4>Simulador de Elevación de Carga</h4>
+                            <span id="sim-status-label-a" class="badge-status bg-gray">Listo</span>
+                        </div>
+                        
+                        <!-- Visual representation of the motor and weight -->
+                        <div class="visual-area">
+                            <svg id="svg-motor-lift" viewBox="0 0 400 400" width="100%" height="100%">
+                                <!-- Sky/Wall Background -->
+                                <rect x="0" y="0" width="400" height="360" fill="#090d22" rx="10" />
+                                <rect x="0" y="360" width="400" height="40" fill="#151a35" />
+                                
+                                <!-- Floor lines -->
+                                <line x1="0" y1="360" x2="400" y2="360" stroke="#ffc72c" stroke-width="2" />
+                                
+                                <!-- Grid lines for height scale -->
+                                <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+                                    <line x1="0" y1="310" x2="400" y2="310" />
+                                    <line x1="0" y1="260" x2="400" y2="260" />
+                                    <line x1="0" y1="210" x2="400" y2="210" />
+                                    <line x1="0" y1="160" x2="400" y2="160" />
+                                    <line x1="0" y1="110" x2="400" y2="110" />
+                                    <line x1="0" y1="60" x2="400" y2="60" />
+                                    <!-- Scale ticks on the left -->
+                                    <text x="10" y="315" fill="#6b7280" font-size="10">2 m</text>
+                                    <text x="10" y="265" fill="#6b7280" font-size="10">4 m</text>
+                                    <text x="10" y="215" fill="#6b7280" font-size="10">6 m</text>
+                                    <text x="10" y="165" fill="#6b7280" font-size="10">8 m</text>
+                                    <text x="10" y="115" fill="#6b7280" font-size="10">10 m</text>
+                                    <text x="10" y="65" fill="#6b7280" font-size="10">12 m</text>
+                                </g>
+
+                                <!-- Ceiling mount structure -->
+                                <rect x="150" y="20" width="100" height="15" fill="#3b4468" rx="2" />
+                                
+                                <!-- Motor / Pulley System -->
+                                <circle id="pulley-wheel" cx="200" cy="50" r="25" fill="#4d598a" stroke="#ffffff" stroke-width="2" />
+                                <!-- Spinner indicators on pulley -->
+                                <line id="pulley-line-1" x1="175" y1="50" x2="225" y2="50" stroke="#1d2449" stroke-width="2" />
+                                <line id="pulley-line-2" x1="200" y1="25" x2="200" y2="75" stroke="#1d2449" stroke-width="2" />
+                                <circle cx="200" cy="50" r="6" fill="#ffc72c" />
+
+                                <!-- Cable -->
+                                <line id="cable-line" x1="175" y1="50" x2="175" y2="300" stroke="#e5e7eb" stroke-width="3" />
+
+                                <!-- Hanging Weight (Load) -->
+                                <g id="hanging-load-group" transform="translate(175, 300)">
+                                    <!-- Steel box -->
+                                    <rect x="-30" y="0" width="60" height="50" fill="#2d3748" stroke="#ffc72c" stroke-width="2" rx="4" />
+                                    <!-- Steel texture pattern lines -->
+                                    <line x1="-30" y1="0" x2="30" y2="50" stroke="rgba(255,199,44,0.15)" stroke-width="2" />
+                                    <line x1="30" y1="0" x2="-30" y2="50" stroke="rgba(255,199,44,0.15)" stroke-width="2" />
+                                    
+                                    <!-- Weight label text -->
+                                    <text id="load-weight-text" x="0" y="30" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">500 kg</text>
+                                    
+                                    <!-- Physics Vectors (Arrow indicators) -->
+                                    <!-- Force Gravity Vector -->
+                                    <path d="M 0,25 L 0,85" stroke="#ff4757" stroke-width="3" fill="none" marker-end="url(#arrow-red)" />
+                                    <text x="10" y="75" fill="#ff4757" font-size="10" font-weight="bold">P = m·g</text>
+                                    
+                                    <!-- Tension Vector (Visible when pulling) -->
+                                    <path id="tension-vector" d="M 0,0 L 0,-60" stroke="#00f0ff" stroke-width="3" fill="none" marker-end="url(#arrow-blue)" style="display:none;" />
+                                    <text id="tension-text" x="10" y="-40" fill="#00f0ff" font-size="10" font-weight="bold" style="display:none;">F_motor</text>
+                                </g>
+                                
+                                <!-- Height line indicator -->
+                                <g id="height-indicator" stroke="#a78bfa" stroke-dasharray="3" stroke-width="1.5">
+                                    <line id="height-line-bottom" x1="100" y1="350" x2="260" y2="350" />
+                                    <line id="height-line-top" x1="100" y1="250" x2="260" y2="250" />
+                                    <!-- Vertical span double-arrow -->
+                                    <line id="height-line-vertical" x1="120" y1="350" x2="120" y2="250" stroke-dasharray="0" stroke-width="2" />
+                                    <!-- Arrowheads custom -->
+                                    <polygon points="120,246 116,254 124,254" fill="#a78bfa" />
+                                    <polygon points="120,354 116,346 124,346" fill="#a78bfa" />
+                                    <text id="height-val-text" x="90" y="305" fill="#a78bfa" font-size="11" font-weight="bold">h = 4.0m</text>
+                                </g>
+
+                                <!-- SVG markers definitions -->
+                                <defs>
+                                    <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0,0 L 10,5 L 0,10 z" fill="#ff4757" />
+                                    </marker>
+                                    <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0,0 L 10,5 L 0,10 z" fill="#00f0ff" />
+                                    </marker>
+                                </defs>
+                            </svg>
+
+                            <!-- Timer overlay -->
+                            <div class="timer-overlay" id="timer-display-a">t = 0.0s / 10.0s</div>
+                        </div>
+
+                        <!-- Live Action Controls -->
+                        <div class="sim-action-controls">
+                            <button id="btn-play-sim-a" class="btn btn-success"><i class="fa-solid fa-play"></i> Iniciar Elevación</button>
+                            <button id="btn-reset-sim-a" class="btn btn-danger"><i class="fa-solid fa-rotate-left"></i> Restablecer</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Parameters and Live step-by-step math solver -->
+                    <div class="card-column">
+                        <div class="card sim-params-card">
+                            <h3>Parámetros de Control (Caso A)</h3>
+                            
+                            <div class="control-sliders">
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="param-mass-a"><i class="fa-solid fa-weight-hanging"></i> Masa de la carga ($m$)</label>
+                                        <span class="slider-val" id="val-mass-a">500 kg</span>
+                                    </div>
+                                    <input type="range" id="param-mass-a" min="50" max="1000" value="500" step="50">
+                                    <div class="slider-bounds"><span>50 kg</span><span>1000 kg</span></div>
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="param-height-a"><i class="fa-solid fa-arrows-up-down"></i> Altura de elevación ($h$)</label>
+                                        <span class="slider-val" id="val-height-a">4.0 m</span>
+                                    </div>
+                                    <input type="range" id="param-height-a" min="1.0" max="12.0" value="4.0" step="0.5">
+                                    <div class="slider-bounds"><span>1.0 m</span><span>12.0 m</span></div>
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="param-time-a"><i class="fa-solid fa-clock"></i> Tiempo empleado ($t$)</label>
+                                        <span class="slider-val" id="val-time-a">10.0 s</span>
+                                    </div>
+                                    <input type="range" id="param-time-a" min="2.0" max="25.0" value="10.0" step="0.5">
+                                    <div class="slider-bounds"><span>2.0 s</span><span>25.0 s</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mathematics breakdown card -->
+                        <div class="card sim-math-card">
+                            <h3>Cálculos de Ingeniería Paso a Paso</h3>
+                            
+                            <div class="math-steps">
+                                <!-- Step 1 -->
+                                <div class="math-step-item">
+                                    <div class="step-num">1</div>
+                                    <div class="step-details">
+                                        <h5>Fuerza requerida (Peso)</h5>
+                                        <p class="math-explanation">Se opone a la gravedad ($g = 9.81\text{ m/s}^2$) a velocidad constante:</p>
+                                        <div class="live-formula" id="formula-step1">
+                                            F = m \cdot g \implies F = 500\text{ kg} \cdot 9.81\text{ m/s}^2 = 4905.0\text{ N}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2 -->
+                                <div class="math-step-item">
+                                    <div class="step-num">2</div>
+                                    <div class="step-details">
+                                        <h5>Trabajo mecánico realizado ($W$)</h5>
+                                        <p class="math-explanation">El motor debe aplicar esa fuerza a lo largo de la distancia vertical:</p>
+                                        <div class="live-formula" id="formula-step2">
+                                            W = F \cdot h \implies W = 4905.0\text{ N} \cdot 4.0\text{ m} = 19620.0\text{ J}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3 -->
+                                <div class="math-step-item">
+                                    <div class="step-num">3</div>
+                                    <div class="step-details">
+                                        <h5>Potencia mecánica útil ($P$)</h5>
+                                        <p class="math-explanation">La rapidez de realizar este trabajo en el tiempo establecido:</p>
+                                        <div class="live-formula" id="formula-step3">
+                                            P = \frac{W}{t} \implies P = \frac{19620.0\text{ J}}{10.0\text{ s}} = 1962.0\text{ W}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 4 -->
+                                <div class="math-step-item">
+                                    <div class="step-num">4</div>
+                                    <div class="step-details">
+                                        <h5>Equivalencias Comerciales</h5>
+                                        <div class="eq-tags">
+                                            <span class="eq-tag text-cyan" id="eq-hp-a">2.63 HP (Caballos de Fuerza)</span>
+                                            <span class="eq-tag text-gold" id="eq-cv-a">2.67 CV (Caballos Vapor)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Button to lock answer and record for final delivery -->
+                            <button id="btn-save-answer-a" class="btn btn-accent btn-block mt-3"><i class="fa-solid fa-floppy-disk"></i> Guardar Resultados del Caso A</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CASO B SIMULATOR CONTAINER -->
+                <div id="sim-container-b" class="simulator-grid">
+                    <!-- Left: Graphic Simulation (Water Pump) -->
+                    <div class="card sim-graphic-card">
+                        <div class="sim-canvas-header">
+                            <h4>Simulador de Sistema de Refrigeración (Bomba)</h4>
+                            <span id="sim-status-label-b" class="badge-status bg-gray">Listo</span>
+                        </div>
+
+                        <div class="visual-area">
+                            <svg id="svg-water-pump" viewBox="0 0 400 400" width="100%" height="100%">
+                                <!-- Background block -->
+                                <rect x="0" y="0" width="400" height="360" fill="#090d22" rx="10" />
+                                <rect x="0" y="360" width="400" height="40" fill="#151a35" />
+                                <line x1="0" y1="360" x2="400" y2="360" stroke="#00f0ff" stroke-width="1.5" />
+
+                                <!-- Lower Reservoir (Suction tank) -->
+                                <rect x="30" y="300" width="110" height="50" fill="rgba(0, 240, 255, 0.15)" stroke="#00f0ff" stroke-width="2" rx="3" />
+                                <rect id="water-level-lower" x="32" y="315" width="106" height="33" fill="rgba(0, 240, 255, 0.4)" />
+                                <text x="85" y="335" fill="#ffffff" font-size="10" text-anchor="middle">Tanque Retorno</text>
+
+                                <!-- Upper Reservoir (Header Tank) -->
+                                <rect x="250" y="60" width="120" height="50" fill="rgba(0, 240, 255, 0.15)" stroke="#00f0ff" stroke-width="2" rx="3" />
+                                <rect id="water-level-upper" x="252" y="85" width="116" height="23" fill="rgba(0, 240, 255, 0.4)" />
+                                <text x="310" y="95" fill="#ffffff" font-size="10" text-anchor="middle">Depósito Superior</text>
+
+                                <!-- Suction Pipe -->
+                                <path d="M 85,315 L 85,250 L 160,250" fill="none" stroke="#2d3748" stroke-width="10" />
+                                <path id="water-suction" d="M 85,315 L 85,250 L 160,250" fill="none" stroke="rgba(0, 240, 255, 0.7)" stroke-width="6" style="display:none;" />
+
+                                <!-- Water Pump Housing -->
+                                <circle cx="180" cy="250" r="25" fill="#3b4468" stroke="#ffffff" stroke-width="2" />
+                                <circle cx="180" cy="250" r="18" fill="#1e2540" />
+                                <!-- Pump impeller blades -->
+                                <g id="pump-impeller">
+                                    <line x1="180" y1="235" x2="180" y2="265" stroke="#ffc72c" stroke-width="3" />
+                                    <line x1="165" y1="250" x2="195" y2="250" stroke="#ffc72c" stroke-width="3" />
+                                </g>
+                                <text x="180" y="293" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">BOMBA</text>
+
+                                <!-- Discharge Pipe (to upper tank) -->
+                                <path d="M 180,225 L 180,140 L 310,140 L 310,110" fill="none" stroke="#2d3748" stroke-width="10" />
+                                <path id="water-discharge" d="M 180,225 L 180,140 L 310,140 L 310,110" fill="none" stroke="rgba(0, 240, 255, 0.7)" stroke-width="6" stroke-dasharray="10 15" style="display:none;" />
+
+                                <!-- Water discharge stream into upper tank -->
+                                <path id="water-pour" d="M 310,110 L 310,85" stroke="rgba(0, 240, 255, 0.8)" stroke-width="4" stroke-dasharray="5 5" style="display:none;" />
+
+                                <!-- Height span markers for Case B -->
+                                <g stroke="#a78bfa" stroke-dasharray="3" stroke-width="1">
+                                    <line x1="140" y1="330" x2="230" y2="330" />
+                                    <line x1="230" y1="95" x2="280" y2="95" />
+                                    <line x1="230" y1="330" x2="230" y2="95" stroke-dasharray="0" stroke-width="1.5" />
+                                    <polygon points="230,91 226,98 234,98" fill="#a78bfa" />
+                                    <polygon points="230,334 226,327 234,327" fill="#a78bfa" />
+                                    <text id="height-val-text-b" x="200" y="215" fill="#a78bfa" font-size="11" font-weight="bold">h = 10.0m</text>
+                                </g>
+
+                                <!-- Heat/Loss dissipating representation -->
+                                <path id="heat-loss-waves" d="M 195,235 Q 205,225 210,230 T 225,220 M 190,265 Q 205,270 210,260 T 225,265" stroke="#ff4757" stroke-width="2" fill="none" style="display:none;" />
+                                <text id="heat-text" x="235" y="255" fill="#ff4757" font-size="9" font-weight="bold" style="display:none;">Calor Disipado</text>
+                            </svg>
+                        </div>
+
+                        <!-- Live Action Controls -->
+                        <div class="sim-action-controls">
+                            <button id="btn-play-sim-b" class="btn btn-success"><i class="fa-solid fa-play"></i> Encender Bomba</button>
+                            <button id="btn-reset-sim-b" class="btn btn-danger"><i class="fa-solid fa-rotate-left"></i> Apagar</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Parameters and Live step-by-step math solver -->
+                    <div class="card-column">
+                        <div class="card sim-params-card">
+                            <h3>Parámetros del Sistema de Bombeo</h3>
+                            
+                            <div class="control-sliders">
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="param-flow-b"><i class="fa-solid fa-faucet"></i> Caudal volumétrico ($Q$)</label>
+                                        <span class="slider-val" id="val-flow-b">5 L/s</span>
+                                    </div>
+                                    <input type="range" id="param-flow-b" min="1" max="20" value="5" step="1">
+                                    <div class="slider-bounds"><span>1 L/s</span><span>20 L/s</span></div>
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="param-height-b"><i class="fa-solid fa-arrows-up-down"></i> Altura geométrica ($h$)</label>
+                                        <span class="slider-val" id="val-height-b">10.0 m</span>
+                                    </div>
+                                    <input type="range" id="param-height-b" min="2.0" max="25.0" value="10.0" step="0.5">
+                                    <div class="slider-bounds"><span>2.0 m</span><span>25.0 m</span></div>
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="param-power-in-b"><i class="fa-solid fa-plug"></i> Potencia eléctrica consumida ($P_{in}$)</label>
+                                        <span class="slider-val" id="val-power-in-b">800 W</span>
+                                    </div>
+                                    <input type="range" id="param-power-in-b" min="200" max="4000" value="800" step="100">
+                                    <div class="slider-bounds"><span>200 W</span><span>4000 W</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mathematics breakdown card -->
+                        <div class="card sim-math-card">
+                            <h3>Cálculos de Energía Hidráulica y Rendimiento</h3>
+                            
+                            <div class="math-steps">
+                                <!-- Step 1 -->
+                                <div class="math-step-item">
+                                    <div class="step-num">1</div>
+                                    <div class="step-details">
+                                        <h5>Caudal Másico ($\dot{m}$)</h5>
+                                        <p class="math-explanation">Densidad del agua ($\rho = 1\text{ kg/L}$):</p>
+                                        <div class="live-formula" id="formula-step1-b">
+                                            \dot{m} = Q \cdot \rho \implies \dot{m} = 5\text{ L/s} \cdot 1\text{ kg/L} = 5.0\text{ kg/s}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2 -->
+                                <div class="math-step-item">
+                                    <div class="step-num">2</div>
+                                    <div class="step-details">
+                                        <h5>Potencia hidráulica útil desarrollada ($P_{out}$)</h5>
+                                        <p class="math-explanation">Energía potencial ganada por el caudal por segundo:</p>
+                                        <div class="live-formula" id="formula-step2-b">
+                                            P_{out} = \dot{m} \cdot g \cdot h \implies P_{out} = 5.0\text{ kg/s} \cdot 9.81 \cdot 10.0\text{ m} = 490.5\text{ W}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3 -->
+                                <div class="math-step-item">
+                                    <div class="step-num">3</div>
+                                    <div class="step-details">
+                                        <h5>Rendimiento o eficiencia del sistema ($\eta$)</h5>
+                                        <p class="math-explanation">Porcentaje de energía eléctrica convertida en hidráulica útil:</p>
+                                        <div class="live-formula" id="formula-step3-b">
+                                            \eta = \left( \frac{P_{out}}{P_{in}} \right) \cdot 100 \implies \eta = \left( \frac{490.5\text{ W}}{800\text{ W}} \right) \cdot 100 = 61.3\%
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 4 -->
+                                <div class="math-step-item">
+                                    <div class="step-num text-success">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                    </div>
+                                    <div class="step-details">
+                                        <h5>Diagnóstico Técnico</h5>
+                                        <div class="efficiency-gauge-container">
+                                            <div class="efficiency-bar-track">
+                                                <div id="efficiency-bar-fill" class="efficiency-bar-fill bg-success" style="width: 61.3%"></div>
+                                            </div>
+                                            <span id="efficiency-diagnostic" class="diagnostic-text text-success">Rendimiento Aceptable (61.3%)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Button to lock answer and record for final delivery -->
+                            <button id="btn-save-answer-b" class="btn btn-accent btn-block mt-3"><i class="fa-solid fa-floppy-disk"></i> Guardar Resultados del Caso B</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MOMENTO 3: EFICIENCIA Y FORO -->
+            <section id="tab-efficiency" class="tab-content">
+                <div class="module-header">
+                    <span class="badge badge-coral">Momento 3: Construcción Colectiva</span>
+                    <h2>Eficiencia Energética en los Talleres</h2>
+                    <p>Experimenta cómo la fricción y las pérdidas disipan energía y redacta tu aporte técnico para el foro interactivo de debate.</p>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- Left: Loss and Correction Simulator -->
+                    <div class="card card-efficiency-sim">
+                        <h3>Simulador de Pérdidas Mecánicas por Fricción</h3>
+                        <p class="section-desc">Activa mejoras técnicas en un motor acoplado a una transmisión por engranajes y observa cómo cambia el rendimiento total del sistema.</p>
+
+                        <!-- SVG depiction of gears/losses -->
+                        <div class="efficiency-visual">
+                            <svg id="svg-gears" viewBox="0 0 400 220" width="100%">
+                                <!-- Background -->
+                                <rect width="400" height="220" fill="#090d22" rx="12" />
+
+                                <!-- Energy input arrow -->
+                                <path d="M 20,110 L 80,110" stroke="#00f0ff" stroke-width="12" marker-end="url(#arrow-blue)" />
+                                <text x="30" y="90" fill="#00f0ff" font-size="10" font-weight="bold">Potencia Motor (100%)</text>
+
+                                <!-- Gear 1 (Drive) -->
+                                <g id="gear-drive" transform="translate(140, 110)">
+                                    <circle cx="0" cy="0" r="40" fill="#3b4468" stroke="#ffffff" stroke-width="1.5" />
+                                    <!-- Gear teeth -->
+                                    <circle cx="0" cy="0" r="32" fill="#1e2540" />
+                                    <path d="M -8,-45 L 8,-45 L 5,-32 L -5,-32 Z M -8,45 L 8,45 L 5,32 L -5,32 Z M -45,-8 L -45,8 L -32,5 L -32,-5 Z M 45,-8 L 45,8 L 32,5 L 32,-5 Z" fill="#3b4468" />
+                                    <!-- Cross lines -->
+                                    <line x1="-30" y1="-30" x2="30" y2="30" stroke="#6b7280" stroke-width="2" />
+                                    <line x1="30" y1="-30" x2="-30" y2="30" stroke="#6b7280" stroke-width="2" />
+                                </g>
+
+                                <!-- Gear 2 (Driven) -->
+                                <g id="gear-driven" transform="translate(210, 110)">
+                                    <circle cx="0" cy="0" r="30" fill="#4d598a" stroke="#ffffff" stroke-width="1.5" />
+                                    <circle cx="0" cy="0" r="22" fill="#1e2540" />
+                                    <path d="M -6,-35 L 6,-35 L 4,-22 L -4,-22 Z M -6,35 L 6,35 L 4,22 L -4,22 Z M -35,-6 L -35,6 L -22,4 L -22,-4 Z M 35,-6 L 35,6 L 22,4 L 22,-4 Z" fill="#4d598a" />
+                                    <line x1="-20" y1="-20" x2="20" y2="20" stroke="#6b7280" stroke-width="2" />
+                                    <line x1="20" y1="-20" x2="-20" y2="20" stroke="#6b7280" stroke-width="2" />
+                                </g>
+
+                                <!-- Useful Output Arrow -->
+                                <path id="output-energy-arrow" d="M 270,110 L 350,110" stroke="#00f576" stroke-width="8" marker-end="url(#arrow-green)" />
+                                <text x="290" y="90" fill="#00f576" font-size="10" font-weight="bold">Útil: <tspan id="txt-useful-percent">65%</tspan></text>
+
+                                <!-- Dissipation / Losses Arrow (going up) -->
+                                <path id="dissipated-arrow" d="M 175,90 Q 175,40 220,30" stroke="#ff4757" stroke-width="6" fill="none" marker-end="url(#arrow-red)" />
+                                <text x="180" y="20" fill="#ff4757" font-size="9" font-weight="bold">Disipación Térmica: <tspan id="txt-loss-percent">35%</tspan></text>
+
+                                <!-- Define green marker -->
+                                <defs>
+                                    <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0,0 L 10,5 L 0,10 z" fill="#00f576" />
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Active measures toggles -->
+                        <div class="measures-panel">
+                            <h4>Medidas Técnicas Aplicables:</h4>
+                            
+                            <div class="toggles-grid">
+                                <label class="toggle-control">
+                                    <input type="checkbox" id="measure-lubricant" class="measure-toggle">
+                                    <span class="control-indicator"></span>
+                                    <div class="toggle-label-text">
+                                        <strong>Lubricante Sintético Premium</strong>
+                                        <span>Reduce fricción viscosa en rodamientos y engranajes (+10% eficiencia)</span>
+                                    </div>
+                                </label>
+
+                                <label class="toggle-control">
+                                    <input type="checkbox" id="measure-alignment" class="measure-toggle">
+                                    <span class="control-indicator"></span>
+                                    <div class="toggle-label-text">
+                                        <strong>Alineación Láser de Ejes</strong>
+                                        <span>Elimina cargas radiales anormales por desalineación (+8% eficiencia)</span>
+                                    </div>
+                                </label>
+
+                                <label class="toggle-control">
+                                    <input type="checkbox" id="measure-bearing" class="measure-toggle">
+                                    <span class="control-indicator"></span>
+                                    <div class="toggle-label-text">
+                                        <strong>Rodamientos Sellados de Cerámica</strong>
+                                        <span>Baja resistencia al rodamiento y previene polvo del taller (+6% eficiencia)</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Energy summary boxes -->
+                        <div class="efficiency-stats">
+                            <div class="stat-box-compact">
+                                <span class="lbl">Rendimiento Global</span>
+                                <span class="val text-success" id="val-eff-total">65.0%</span>
+                            </div>
+                            <div class="stat-box-compact">
+                                <span class="lbl">Energía Disipada (Pérdidas)</span>
+                                <span class="val text-danger" id="val-eff-loss">35.0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Forum Debate Editor -->
+                    <div class="card card-forum">
+                        <h3>Foro de Debate Interactivo</h3>
+                        <p class="forum-subtitle">**Tema:** Eficiencia Energética en los Talleres: Desafíos y Soluciones</p>
+                        
+                        <div class="forum-rules-box">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <div>
+                                <strong>Consigna:</strong> Escribe una propuesta técnica concreta para reducir la fricción o disipación en el taller. **Máximo 150 palabras**.
+                            </div>
+                        </div>
+
+                        <!-- Editor -->
+                        <div class="forum-editor-wrapper">
+                            <textarea id="forum-post-input" class="form-control" rows="5" placeholder="Escribe aquí tu propuesta para el taller. Puedes basarte en las medidas técnicas analizadas en el simulador..."></textarea>
+                            
+                            <div class="editor-footer">
+                                <span id="word-count-label" class="word-counter">Palabras: <strong id="val-word-count">0</strong> / 150</span>
+                                <span id="word-limit-warning" class="text-danger" style="display:none;"><i class="fa-solid fa-circle-exclamation"></i> Superó el límite de palabras.</span>
+                            </div>
+                        </div>
+
+                        <!-- Keyword quick insertions -->
+                        <div class="keyword-tags">
+                            <span class="tag-label">Palabras clave útiles (haz clic):</span>
+                            <span class="key-tag" onclick="insertKeyword('lubricación sintética')">lubricación sintética</span>
+                            <span class="key-tag" onclick="insertKeyword('alineación láser')">alineación láser</span>
+                            <span class="key-tag" onclick="insertKeyword('pérdidas por fricción')">pérdidas por fricción</span>
+                            <span class="key-tag" onclick="insertKeyword('disipación térmica')">disipación térmica</span>
+                            <span class="key-tag" onclick="insertKeyword('rendimiento del sistema')">rendimiento del sistema</span>
+                        </div>
+
+                        <!-- Save and publish to feed button -->
+                        <button id="btn-publish-post" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Publicar en el Foro del Aula Virtual</button>
+
+                        <!-- Simulated Feed Area (Active after student posts) -->
+                        <div class="forum-feed-area" id="forum-feed" style="display: none;">
+                            <h4>Respuestas Recientes del Foro</h4>
+                            <div class="feed-list" id="feed-list">
+                                <!-- Student post goes here -->
+                                <!-- Classmate replies go here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINAL REPORT GENERATION / DELIVERY -->
+            <section id="tab-report" class="tab-content">
+                <div class="module-header">
+                    <span class="badge badge-cyan">Entrega de Actividad</span>
+                    <h2>Generador de Informe para la Entrega</h2>
+                    <p>Completa tus datos personales, verifica las respuestas consolidadas de cada momento e imprime/guarda tu tarea lista.</p>
+                </div>
+
+                <div class="report-layout">
+                    <!-- Left: Metadata inputs and actions -->
+                    <div class="card card-metadata">
+                        <h3>Datos de la Entrega</h3>
+                        
+                        <div class="form-group">
+                            <label for="student-name">Nombre y Apellido del Estudiante:</label>
+                            <input type="text" id="student-name" class="form-control" placeholder="Ej. Juan Pérez" value="Estudiante del Taller">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-course">Curso / Especialidad:</label>
+                            <input type="text" id="student-course" class="form-control" placeholder="Ej. 6to Año - Electromecánica" value="Física Aplicada - Espacio de Taller">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-date">Fecha:</label>
+                            <input type="date" id="student-date" class="form-control">
+                        </div>
+
+                        <div class="report-actions-panel">
+                            <button id="btn-print-report" class="btn btn-accent btn-block"><i class="fa-solid fa-print"></i> Imprimir o Guardar en PDF</button>
+                            <button id="btn-clear-all" class="btn btn-danger btn-block"><i class="fa-solid fa-trash-can"></i> Limpiar Todo y Reiniciar Actividad</button>
+                        </div>
+
+                        <div class="instructions-notice">
+                            <h5><i class="fa-solid fa-lightbulb"></i> Instrucciones de Entrega</h5>
+                            <p>El documento exportado cumple con todos los criterios de presentación estipulados por la cátedra para los Momentos 1, 2 y 3. Ocupa una extensión optimizada de una página y media.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Sheet Document Preview -->
+                    <div class="card card-sheet-preview">
+                        <h3>Vista Previa del Documento a Entregar</h3>
+                        
+                        <div class="sheet-a4" id="printable-area">
+                            <div class="sheet-header">
+                                <div class="sheet-title-main">E-ACTIVIDAD: TRABAJO, ENERGÍA Y POTENCIA</div>
+                                <div class="sheet-subtitle">Sistemas de Taller - Secuencia Didáctica Integradora</div>
+                            </div>
+
+                            <table class="student-meta-table">
+                                <tr>
+                                    <td><strong>Estudiante:</strong> <span id="preview-student-name">Estudiante del Taller</span></td>
+                                    <td><strong>Curso:</strong> <span id="preview-student-course">Física Aplicada</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fecha:</strong> <span id="preview-student-date">-</span></td>
+                                    <td><strong>Asignación:</strong> Trabajo, Energía y Potencia</td>
+                                </tr>
+                            </table>
+
+                            <div class="preview-section">
+                                <h4 class="preview-sec-title">MOMENTO 1: Red Conceptual del Taller</h4>
+                                <div class="preview-map-grid" id="preview-map-summary">
+                                    <div class="preview-map-placeholder text-center">
+                                        <i class="fa-solid fa-circle-exclamation text-gold"></i>
+                                        <p>Debes completar el mapa conceptual interactivo en el Momento 1 para que aparezcan tus relaciones y jerarquías teóricas consolidadas aquí.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="preview-section">
+                                <h4 class="preview-sec-title">MOMENTO 2: Aprender Haciendo - Prácticas Técnicas</h4>
+                                <div class="preview-sim-results">
+                                    <!-- Case A -->
+                                    <div class="preview-case-box">
+                                        <h5>Caso A: Motor del Taller (Cargas de Elevación)</h5>
+                                        <div id="preview-case-a-data">
+                                            <p class="text-muted"><i class="fa-solid fa-circle-xmark text-danger"></i> No has guardado los cálculos del Caso A aún desde la pestaña de Simuladores.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Case B -->
+                                    <div class="preview-case-box">
+                                        <h5>Caso B: Bomba de Refrigeración (Caudal y Rendimiento)</h5>
+                                        <div id="preview-case-b-data">
+                                            <p class="text-muted"><i class="fa-solid fa-circle-xmark text-danger"></i> No has guardado los cálculos del Caso B aún desde la pestaña de Simuladores.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="preview-section page-break-before">
+                                <h4 class="preview-sec-title">MOMENTO 3: Construcción Colectiva (Foro de Eficiencia)</h4>
+                                <div class="preview-forum-box">
+                                    <h5>Propuesta Técnica Escrita:</h5>
+                                    <div id="preview-forum-content" class="forum-content-text">
+                                        <p class="text-muted"><i class="fa-solid fa-circle-xmark text-danger"></i> No has redactado ni publicado tu aporte técnico para el foro aún desde la pestaña de Eficiencia.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sheet-footer">
+                                <span>Reporte autogenerado digitalmente - Asistente de Física Aplicada</span>
+                                <span>Página 1 de 1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MathJax for nice LaTeX math rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+    
+    <!-- Scripts -->
+    <script src="js/theory.js"></script>
+    <script src="js/simulators.js"></script>
+    <script src="js/efficiency.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
